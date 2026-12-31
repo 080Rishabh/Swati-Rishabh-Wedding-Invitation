@@ -221,7 +221,7 @@ select option{color:#111}
   <div class="rv"><div class="k">Come celebrate with us</div><br><br><h2>S ❤ R Wedding</h2><p class="q">“Your presence is the most precious gift we could ask for.”</p></div>
   <div class="two rv"><div class="box"><h3>Wedding | Reception · 11 February</h3><p>Anand Milan Marriage Garden <br> MR 10 Rd, Sukhliya, Indore, Madhya Pradesh 452010<br>Venue details to follow</p><a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/v24vaBuarA519UcPA">Open in Google Maps</a></div>
   <iframe loading="lazy" title="Reception venue map" src="https://maps.google.com/maps?q=22.7679721,75.8671525&z=17&output=embed"></iframe>
-</section>cc
+</section>
 
 <section class="t dark">
   <div class="rv"><div class="k">Leave a little love &amp;</div><br><br><h2>Wishes</h2><p class="q">“A blessing from you will be a beautiful part of our forever.”</p></div>
@@ -243,13 +243,14 @@ select option{color:#111}
 const $=id=>document.getElementById(id);
 /* Edit events here: [start IST, icon, title, note, place, colour, emojis] */
 const EV=[
-["2027-02-07T09:00","ᬒᬁ","गणेश पूजन","हर शुभ कार्य से पहले बप्पा का आशीर्वाद।","इंदौर","#a31486",["🌺","🔱","🐚"]],
-["2027-02-07T11:00","📜","शुभ लग्न","शुभ लग्न के साथ विवाह की मंगल शुरुआत।","इंदौर","#b8175a",["📜","✨","🌸"]],
-["2027-02-09T12:00","🚩","माताजी पूजन","माताजी के चरणों में प्रार्थना और आशीर्वाद।","इंदौर","#0c5c59",["🪔","🚩","🌸"]],
+  
+["2027-02-07T08:00","📜","शुभ लग्न","शुभ लग्न के साथ विवाह की मंगल शुरुआत।","इंदौर","#b8175a",["📜","✨","🌸"]],
+["2027-02-07","ᬒᬁ","गणेश पूजन","हर शुभ कार्य से पहले बप्पा का आशीर्वाद।","इंदौर","#a31486",["🌺","🔱","🐚"]],
+ ["2027-02-09T12:00","🚩","माताजी पूजन","माताजी के चरणों में प्रार्थना और आशीर्वाद।","इंदौर","#0c5c59",["🪔","🚩","🌸"]],
 ["2027-02-09T21:00","🪔","तेल","तेल की रस्म, अपनों के प्यार और आशीर्वाद के साथ।","इंदौर","#5b2a86",["🏺","✨"]],
-["2027-02-10T12:00","🛖","मंडप","मंगल गीतों के बीच मंडप की स्थापना।","इंदौर","#23286b",["🌿","🛖","🌼"]],
-["2027-02-10T14:00","🌼","हल्दी, मेहंदी व संगीत","हल्दी का रंग, मेहंदी की ख़ुशबू और संगीत की धूम।","इंदौर","#a86500",["💛","🌿","💃🏻","🥁"]],
-["2027-02-11T11:45","🤵🏻👰🏻","विवाह · फेरे","सात फेरों के साथ दो जीवन एक होंगे।","इंदौर","#ea41bf",["❤️","🌹"]],
+  ["2027-02-10T10:00","🌼","हल्दी, मेहंदी व संगीत","हल्दी का रंग, मेहंदी की ख़ुशबू और संगीत की धूम।","इंदौर","#a86500",["💛","🌿","💃🏻","🥁"]],
+["2027-02-10","🛖","मंडप","मंगल गीतों के बीच मंडप की स्थापना।","इंदौर","#23286b",["🌿","🛖","🌼"]],
+["2027-02-11T11:30","🤵🏻👰🏻","विवाह · फेरे","सात फेरों के साथ दो जीवन एक होंगे।","इंदौर","#ea41bf",["❤️","🌹"]],
 ["2027-02-11T15:00","🌸","गौने की रस्म","नए जीवन की ओर पहला कदम।","इंदौर","#c2410c",["🌸","🙏🏻"]],
 ["2027-02-11T19:00","🥂","रिसेप्शन","शाम 7:00 बजे से आपके आगमन तक।","इंदौर","#7a1f4b",["🥂","✨","🪩","🍸"]]
 ];
@@ -375,6 +376,32 @@ $("cal").onclick=()=>{
   a.href=URL.createObjectURL(new Blob([["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//RS//Wedding//EN",...body,"END:VCALENDAR"].join("\r\n")],{type:"text/calendar"}));
   a.download="swati-rishabh-wedding.ics";a.click();
 };
+</script>
+  <style>
+.tap-note{color:#ffe7a8;margin-bottom:22px;font-size:15px}
+.tap{display:inline-block;margin-top:16px;padding:6px 16px;border-radius:99px;border:1px dashed #f4d27a;color:#ffe7a8;font-size:13px;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{scale:1.08;background:#f4d27a26}}
+.ev:active{transform:scale(.97)}
+</style>
+<script>
+(()=>{
+  const list=document.getElementById("list");
+  list.insertAdjacentHTML("beforebegin",'<p class="tap-note">👇 Kisi bhi card par tap karein aur rasm ke rang barsayein ✨</p>');
+
+  list.querySelectorAll(".ev").forEach((el,i)=>{
+    const icons=EV[i][6].slice(0,3).join("");
+    el.insertAdjacentHTML("beforeend",`<div><span class="tap">👆 Tap for ${icons}</span></div>`);
+    el.addEventListener("click",()=>el.querySelector(".tap").textContent=`Once more ${icons}`);
+  });
+
+  // pehla card dikhte hi ek halki demo shower
+  const demo=new IntersectionObserver(([x])=>{
+    if(!x.isIntersecting||document.body.classList.contains("locked"))return;
+    shower(EV[0][6],12);
+    demo.disconnect();
+  },{threshold:.6});
+  demo.observe(list.firstElementChild);
+})();
 </script>
 </body>
 </html>
