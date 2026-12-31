@@ -403,5 +403,96 @@ $("cal").onclick=()=>{
   demo.observe(list.firstElementChild);
 })();
 </script>
+  <script>
+
+(() => {
+
+  const style = document.createElement("style");
+
+  style.textContent = `
+
+    #scrollHint {
+
+      position: fixed;
+
+      bottom: 22px;
+
+      left: 50%;
+
+      transform: translateX(-50%);
+
+      z-index: 35;
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      color: #ffe7a8;
+
+      font: 12px Cinzel, serif;
+
+      letter-spacing: 3px;
+
+      text-shadow: 0 2px 8px #000;
+
+      pointer-events: none;
+
+      animation: scrollFloat 1.5s ease-in-out infinite;
+
+      transition: opacity .5s, visibility .5s;
+
+    }
+
+    #scrollHint.hide {
+
+      opacity: 0;
+
+      visibility: hidden;
+
+    }
+
+    #scrollHint .arrow {
+
+      font: 28px sans-serif;
+
+    }
+
+    @keyframes scrollFloat {
+
+      0%, 100% { translate: 0 0; }
+
+      50% { translate: 0 8px; }
+
+    }
+
+  `;
+
+  document.head.appendChild(style);
+
+  const hint = document.createElement("div");
+
+  hint.id = "scrollHint";
+
+  hint.innerHTML = `
+
+    <span>SCROLL TO EXPLORE</span>
+
+    <span class="arrow">⌄</span>
+
+  `;
+
+  document.body.appendChild(hint);
+
+  window.addEventListener("scroll", () => {
+
+    hint.classList.toggle("hide", window.scrollY > 80);
+
+  }, { passive: true });
+
+})();
+
+</script>
 </body>
 </html>
